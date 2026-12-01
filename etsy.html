@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bambuddy Orders for Etsy reads the paid orders of your Etsy shop, read-only, and sends what needs printing to Bambuddy's print queue on your own server.">
+  <meta name="robots" content="index, follow">
+
+  <title>Bambuddy Orders for Etsy - read-only order import</title>
+  <link rel="canonical" href="https://bambuddy.cool/etsy.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/system.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script>window.__matomoSiteId = '1';</script>
+  <script src="js/cookie-consent.js" defer></script>
+  <style>
+    .scope-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .scope-table th, .scope-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(127,127,127,0.25); }
+    .scope-table code { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .scope-table, .scope-table tbody, .scope-table tr, .scope-table td, .scope-table th { display: block; width: 100%; }
+      .scope-table thead { display: none; }
+      .scope-table td { border-bottom: none; padding: 0.25rem 0; }
+      .scope-table tr { padding: 0.75rem 0; border-bottom: 1px solid rgba(127,127,127,0.25); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Bambuddy home">
+        <img src="assets/img/logo_transparent.png" alt="Bambuddy">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="shell">
+        <p class="label label-signal">Bambuddy Orders for Etsy</p>
+        <h1>Your Etsy orders, straight to the print queue.</h1>
+        <p class="prose">
+          Bambuddy Orders for Etsy reads the paid orders of your Etsy shop and sends what
+          needs printing to the print queue of Bambuddy, the self-hosted software for
+          Bambu Lab 3D printers. It runs on your own server. Access to your shop is
+          <strong>read-only</strong>: it never changes anything in your Etsy shop.
+        </p>
+        <p class="hero-facts" style="margin-top: 1.5rem;">
+          <span>Read-only access</span>
+          <span>Runs on your own server</span>
+          <span>No buyer names or addresses stored</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="band-tight">
+      <div class="shell">
+        <div class="masthead masthead-sub">
+          <h2>What it does</h2>
+        </div>
+        <div class="spec">
+          <div class="spec-item">
+            <h3>1. A buyer pays on Etsy</h3>
+            <p>Every few minutes Orders reads your shop's new and changed orders and lists the paid ones.</p>
+          </div>
+          <div class="spec-item">
+            <h3>2. Orders knows what to print</h3>
+            <p>You link each Etsy listing, and each of its variations, once to a print file and a plate in Bambuddy.</p>
+          </div>
+          <div class="spec-item">
+            <h3>3. Bambuddy prints it</h3>
+            <p>The print jobs go to Bambuddy's queue. Orders follows every print and shows which orders are ready to pack.</p>
+          </div>
+          <div class="spec-item">
+            <h3>4. You ship on Etsy</h3>
+            <p>You mark the order shipped and add tracking in Etsy itself, as usual. Orders does not write to your shop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-tight" id="data">
+      <div class="shell">
+        <div class="masthead masthead-sub">
+          <h2>What it reads, and why</h2>
+        </div>
+        <div class="article" style="max-width: 82ch;">
+          <p>
+            Orders asks Etsy for three read-only permissions (scopes) and for nothing else.
+            It makes no write calls to Etsy.
+          </p>
+          <table class="scope-table">
+            <thead>
+              <tr><th>Scope</th><th>Data read</th><th>Used for</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>shops_r</code></td>
+                <td>Your Etsy user ID, your shop's ID, name and country.</td>
+                <td>Knowing which shop is connected and showing its name.</td>
+              </tr>
+              <tr>
+                <td><code>listings_r</code></td>
+                <td>Your listings' IDs, titles and status, and their variations, SKUs and quantities.</td>
+                <td>Linking each listing and variation to what Bambuddy prints for it.</td>
+              </tr>
+              <tr>
+                <td><code>transactions_r</code></td>
+                <td>Your orders (receipts): order number, paid, shipped and cancelled status, order and expected ship dates, the items with quantity, variation and personalisation, the order total and currency, and the destination country.</td>
+                <td>Knowing which paid orders to print, how many of what, by when, and which orders are done or cancelled.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 1.25rem;">
+            Etsy's order data also contains the buyer's name and postal address. Orders does not
+            store them and does not use them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-tight">
+      <div class="shell">
+        <div class="masthead masthead-sub">
+          <h2>Where your data goes</h2>
+        </div>
+        <div class="article" style="max-width: 82ch;">
+          <p>
+            <strong>Your own server.</strong> Orders runs as a Docker container next to Bambuddy
+            on a computer you own. The order data listed above is stored there, and only there.
+            Your Etsy access tokens are stored encrypted on that server.
+          </p>
+          <p>
+            <strong>Our gateway.</strong> Bambuddy Orders for Etsy is one Etsy app, developed and
+            operated by Bambuddy. Etsy requires the app's key on every request, and that key
+            cannot be shipped inside software that runs on your server. So your server's requests
+            go to Etsy through our gateway at <code>appliance.bambuddy.cool</code>, which adds the
+            key. The gateway only lets through the read requests listed above, passes Etsy's
+            answers back to your server, and stores neither your orders nor your tokens. It keeps
+            your shop's ID and when it was last used, to keep within Etsy's request limits.
+          </p>
+          <p>
+            <strong>Nobody else.</strong> Your Etsy data is not sold, shared with third parties,
+            or used for advertising or analytics.
+          </p>
+          <p>
+            <strong>Disconnecting.</strong> You can disconnect your shop in Orders at any time.
+            That deletes the stored tokens on your server; you can also remove the app's access
+            in your Etsy account settings. Removing Orders from your server deletes everything it
+            stored.
+          </p>
+          <p>
+            Details are in our <a href="privacy-policy.html">privacy policy</a>.
+            Questions: <a href="mailto:martin@bambuddy.cool">martin@bambuddy.cool</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-tight">
+      <div class="shell">
+        <p class="svc-note">
+          The term "Etsy" is a trademark of Etsy, Inc. This application uses the Etsy API but is
+          not endorsed or certified by Etsy, Inc.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bambuddy. Not affiliated with Bambu Lab.</p>
+        <div class="footer-legal">
+          <a href="legal-notice.html">Legal notice</a>
+          <a href="privacy-policy.html">Privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/system.js" defer></script>
+</body>
+</html>
