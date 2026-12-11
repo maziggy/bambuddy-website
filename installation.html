@@ -197,7 +197,7 @@
       </div>
       <div class="alert alert-info">
         <span class="alert-icon" aria-hidden="true">i</span>
-        <div><strong>SmartScreen warning on first run:</strong> until our SignPath OSS code-signing approval lands, the installer is unsigned. Windows will show <em>"Windows protected your PC"</em> — click <strong>More info → Run anyway</strong> to proceed. The installer is built in public on GitHub Actions so the build provenance is verifiable.</div>
+        <div><strong>Signed installer:</strong> release installers are code-signed through the SignPath Foundation, built in public on GitHub Actions (<a href="code-signing.html">code signing policy</a>). On the first signed releases Windows SmartScreen may still show <em>"Windows protected your PC"</em> while the certificate builds up reputation: click <strong>More info → Run anyway</strong> to proceed.</div>
       </div>
       <div class="alert alert-success">
         <span class="alert-icon" aria-hidden="true">&check;</span>
@@ -606,6 +606,7 @@ git pull && docker compose up -d --build</code></pre>
         <div class="footer-legal">
           <a href="legal-notice.html">Legal notice</a>
           <a href="privacy-policy.html">Privacy policy</a>
+          <a href="code-signing.html">Code signing policy</a>
           <a href="https://get.bambuddy.cool/terms.html">Terms</a>
           <a href="https://get.bambuddy.cool/refund-policy.html">Refund policy</a>
         </div>

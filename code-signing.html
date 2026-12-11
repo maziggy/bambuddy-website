@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Bambuddy Windows installer is code-signed: SignPath Foundation certificate, who may change, review and approve a signed release, and privacy.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bambuddy.cool/code-signing.html">
+  <meta property="og:title" content="Code Signing Policy - Bambuddy">
+  <meta property="og:description" content="How the Bambuddy Windows installer is code-signed: SignPath Foundation certificate, who may change, review and approve a signed release, and privacy.">
+  <meta property="og:image" content="https://bambuddy.cool/assets/screenshots/printers.png">
+  <meta property="og:site_name" content="Bambuddy">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code Signing Policy - Bambuddy">
+  <meta name="twitter:description" content="How the Bambuddy Windows installer is code-signed: SignPath Foundation certificate, who may change, review and approve a signed release, and privacy.">
+  <meta name="twitter:image" content="https://bambuddy.cool/assets/screenshots/printers.png">
+
+  <title>Code Signing Policy - Bambuddy</title>
+  <link rel="canonical" href="https://bambuddy.cool/code-signing.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/system.css?v=20261009">
+  <script>document.documentElement.className += ' js';</script>
+  <script>window.__matomoSiteId = '1';</script>
+  <script src="js/cookie-consent.js" defer></script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Bambuddy home">
+        <img src="assets/img/logo_transparent.png" alt="Bambuddy">
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="comparison.html" class="nav-link">Compare</a>
+        <a href="installation.html" class="nav-link">Install</a>
+        <a href="http://wiki.bambuddy.cool" class="nav-link" target="_blank" rel="noopener">Docs</a>
+
+        <div class="nav-more">
+          <button class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">
+            More
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="nav-more-panel" id="nav-more-panel">
+            <a href="spoolbuddy.html">SpoolBuddy</a>
+            <a href="https://forum.bambuddy.cool" target="_blank" rel="noopener">Forum</a>
+            <a href="https://discord.gg/aFS3ZfScHM" target="_blank" rel="noopener">Discord</a>
+            <a href="press.html">Press coverage</a>
+            <a href="reviews.html">User reviews</a>
+            <a href="sponsors.html">Sponsor</a>
+          </div>
+        </div>
+
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="orders.html" class="nav-pill">Orders</a>
+
+        <a href="https://get.bambuddy.cool/" class="nav-pill">Appliance</a>
+        <a href="business.html" class="nav-pill nav-pill-signal">Business</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/maziggy/bambuddy" class="nav-icon" target="_blank" rel="noopener" aria-label="Bambuddy on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://demo.bambuddy.cool" class="btn btn-primary" target="_blank" rel="noopener">Live demo</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="shell">
+        <p class="label label-signal">Legal</p>
+        <h1>Code Signing Policy</h1>
+      </div>
+    </section>
+
+    <section class="band-tight">
+      <div class="shell">
+        <div class="article" style="max-width: 78ch;">
+        <p class="lead">Free code signing provided by <a href="https://about.signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a>.</p>
+        <h2>What is signed</h2>
+        <p>The Windows installer of each Bambuddy release (<code>bambuddy-&lt;version&gt;-windows-x64-setup.exe</code>, also published as <code>bambuddy-windows-x64-setup.exe</code>) is signed with Authenticode. It is built by GitHub Actions from the public source code in <a href="https://github.com/maziggy/bambuddy" target="_blank" rel="noopener">maziggy/bambuddy</a>, and SignPath checks that the file it signs comes from that build. Daily builds are not signed.</p>
+        <p>The installer contains Bambuddy itself and the third-party open-source components it runs on, such as the Python runtime, its libraries and ffmpeg. Those components are not signed with our certificate.</p>
+        <h2>Team roles</h2>
+        <ul>
+        <li><strong>Committers and reviewers:</strong> <a href="https://github.com/maziggy" target="_blank" rel="noopener">Martin Ziegler (maziggy)</a>. Contributions from anyone else, such as pull requests, are reviewed by him before they are merged.</li>
+        <li><strong>Approvers:</strong> <a href="https://github.com/maziggy" target="_blank" rel="noopener">Martin Ziegler (maziggy)</a>. Every signing request is approved by hand before the release is signed.</li>
+        </ul>
+        <h2>Privacy</h2>
+        <p>Bambuddy is self-hosted and keeps its data on your own machine. What it sends over the internet, including the update and printer firmware checks it makes by default and how to turn them off, is described in our <a href="privacy-policy.html#bambuddy-software">privacy policy</a>.</p>
+        <p class="svc-note">Last updated: December 11, 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-sponsor">
+        <div>
+          <p class="label" style="margin-bottom: 0.6rem;">Backed by our corporate sponsors</p>
+          <a href="https://northpole3dprinting.com/" target="_blank" rel="noopener">
+            <img src="img/sponsors/northpole-3d-printing.jpg" alt="North Pole 3D Printing" loading="lazy">
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="Bambuddy home">
+            <img src="assets/img/logo_transparent.png" alt="Bambuddy">
+          </a>
+          <p>Self-hosted command center for Bambu Lab 3D printers.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="features.html">Features</a>
+          <a href="orders.html">Orders</a>
+          <a href="https://get.bambuddy.cool/">Appliance</a>
+          <a href="spoolbuddy.html">SpoolBuddy</a>
+          <a href="comparison.html">Compare</a>
+          <a href="installation.html">Installation</a>
+          <a href="http://wiki.bambuddy.cool" target="_blank" rel="noopener">Documentation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Evidence</h4>
+          <a href="press.html">Press coverage</a>
+          <a href="reviews.html">User reviews</a>
+          <a href="https://demo.bambuddy.cool" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/maziggy/bambuddy/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="https://forum.bambuddy.cool" target="_blank" rel="noopener">Forum</a>
+          <a href="https://discord.gg/aFS3ZfScHM" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/maziggy/bambuddy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/maziggy/bambuddy/issues" target="_blank" rel="noopener">Issues</a>
+          <a href="http://wiki.bambuddy.cool/community/" target="_blank" rel="noopener">Community add-ons</a>
+        </div>
+        <div class="footer-col">
+          <h4>Business</h4>
+          <a href="business.html">For business</a>
+          <a href="sponsors.html">Sponsor Bambuddy</a>
+          <a href="https://github.com/sponsors/maziggy" target="_blank" rel="noopener">GitHub Sponsors</a>
+          <a href="mailto:martin@bambuddy.cool">martin@bambuddy.cool</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          Released under the AGPL-3.0 License. Made with care for the 3D printing community.<br>
+          &copy; 2026 Bambuddy. Not affiliated with Bambu Lab.
+        </p>
+        <div class="footer-legal">
+          <a href="legal-notice.html">Legal notice</a>
+          <a href="privacy-policy.html">Privacy policy</a>
+          <a href="code-signing.html">Code signing policy</a>
+          <a href="https://get.bambuddy.cool/terms.html">Terms</a>
+          <a href="https://get.bambuddy.cool/refund-policy.html">Refund policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/system.js" defer></script>
+
+</body>
+</html>

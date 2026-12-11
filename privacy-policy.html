@@ -95,7 +95,7 @@
       <div class="shell">
         <div class="article" style="max-width: 78ch;">
         <h2>1. Overview</h2>
-        <p>This privacy policy explains how we collect, use, and protect your personal data when you visit bambuddy.cool (the "Website"), buy the Bambuddy Appliance or register one. We take the protection of your personal data very seriously and treat it confidentially in accordance with the EU General Data Protection Regulation (GDPR) and applicable German data protection laws.</p>
+        <p>This privacy policy explains how we collect, use, and protect your personal data when you visit bambuddy.cool (the "Website"), buy the Bambuddy Appliance or register one, and what the self-hosted Bambuddy software itself sends over the internet (section 11). We take the protection of your personal data very seriously and treat it confidentially in accordance with the EU General Data Protection Regulation (GDPR) and applicable German data protection laws.</p>
         <p><strong>Data controller:</strong><br>
         Martin Ziegler<br>
         Warschauer Str. 12<br>
@@ -177,7 +177,16 @@
         <p>For the buyer data passing through the gateway we act as your processor under Art. 28 GDPR; our data processing agreement forms part of the Bambuddy Orders terms. For the shop list, the licence check and the image registry we are the controller.</p>
         <p>If you buy a Bambuddy Orders subscription, section 8 applies accordingly.</p>
         <p>Legal basis: Art. 6(1)(b) GDPR (performance of the contract) and Art. 6(1)(f) GDPR (preventing misuse of licence keys). The installation record is kept while the licence exists; ask us at <a href="mailto:support@bambuddy.cool">support@bambuddy.cool</a> to delete it after the licence has ended.</p>
-        <h2>11. Third-Party Services</h2>
+        <h2 id="bambuddy-software">11. The Bambuddy Software</h2>
+        <p>Bambuddy is self-hosted: it runs on your own computer or server, and everything it stores (printers, prints, files, spools, users) stays there. We receive none of it.</p>
+        <p>Out of the box, Bambuddy makes two automatic requests to the internet:</p>
+        <ul>
+        <li><strong>Update check:</strong> on startup it asks GitHub (<code>api.github.com</code>) for the list of Bambuddy releases.</li>
+        <li><strong>Printer firmware check:</strong> it asks Bambu Lab (<code>bambulab.com</code>, <code>wiki.bambulab.com</code>) for the current firmware versions of its printer models.</li>
+        </ul>
+        <p>Both are plain requests for public information. They carry no data about you, your printers or your prints; GitHub and Bambu Lab see your IP address, as with any request, under their own privacy policies. You can turn both off in Bambuddy under <strong>Settings &gt; General &gt; Updates</strong>.</p>
+        <p>Everything else Bambuddy sends over the internet happens only once you set it up or ask for it: signing in to Bambu Cloud, MakerWorld or OrcaSlicer Cloud, notifications to the services you configure, Spoolman, Home Assistant, backups to a Git provider, and bug reports from the app, which reach us as described in section 5. The connections to your printers stay in your local network.</p>
+        <h2>12. Third-Party Services</h2>
         <h3>GitHub</h3>
         <p>Our website links to GitHub (github.com) for source code, issues, and releases. When you follow these links, GitHub's privacy policy applies.</p>
         <h3>Discord</h3>
@@ -186,7 +195,7 @@
         <p>Our website links to Ko-fi for voluntary donations. When you follow these links, Ko-fi's privacy policy applies.</p>
         <h3>Visitor Badge</h3>
         <p>This website uses a visitor badge image from api.visitorbadge.io to display a visitor counter. When this image loads, your IP address is transmitted to this service.</p>
-        <h2>12. Your Rights</h2>
+        <h2>13. Your Rights</h2>
         <p>Under the GDPR, you have the following rights regarding your personal data:</p>
         <ul>
         <li><strong>Right of access</strong> (Art. 15 GDPR) - You can request information about whether and which personal data we process about you.</li>
@@ -204,11 +213,11 @@
         10969 Berlin<br>
         <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener">www.datenschutz-berlin.de</a>
         </p>
-        <h2>13. Data Security</h2>
+        <h2>14. Data Security</h2>
         <p>This website uses TLS (HTTPS) encryption for secure data transmission. We take appropriate technical and organizational measures to protect your data against unauthorized access, loss, or manipulation.</p>
-        <h2>14. Changes to This Policy</h2>
+        <h2>15. Changes to This Policy</h2>
         <p>We may update this privacy policy from time to time. The current version is always available on this page.</p>
-        <p class="svc-note">Last updated: November 11, 2026</p>
+        <p class="svc-note">Last updated: December 11, 2026</p>
         </div>
       </div>
     </section>
@@ -275,6 +284,7 @@
         <div class="footer-legal">
           <a href="legal-notice.html">Legal notice</a>
           <a href="privacy-policy.html">Privacy policy</a>
+          <a href="code-signing.html">Code signing policy</a>
           <a href="https://get.bambuddy.cool/terms.html">Terms</a>
           <a href="https://get.bambuddy.cool/refund-policy.html">Refund policy</a>
         </div>
